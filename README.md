@@ -3,13 +3,14 @@
 | | |
 |---|---|
 | **Project name** | AgriTech Command Center: a farm business platform for South African smallholder farmers |
-| **Module** | Industry Project (IP), 24 credits, weight 40, 6 months WIL |
+| **Institution** | Tshwane University of Technology (TUT): Software Development |
+| **Module** | Industry Project (IP), 24 credits, weight 40, 6 months WIL (June – November 2026) |
 | **Student** | Kgodiso Lebese |
-| **Student number** | _[fill in]_ |
-| **Supervisor / Mentor** | _[fill in]_ |
+| **Student number** | ______________________ |
+| **Supervisor / Mentor** | ______________________ |
 | **Repository** | https://github.com/mastermind1632/agritech-end-to-end |
 | **Architecture** | 3-tier client–server: React PWA (presentation) → Spring Boot REST API (logic) → PostgreSQL (data) |
-| **Date** | 30 November 2026 |
+| **Date** | 1 December 2026 |
 
 ---
 
@@ -788,7 +789,77 @@ The UI is a **mobile-first React Progressive Web App** with a bottom/side naviga
 | **Supplier Portal** | Supplier products | Add/edit products |
 | **Admin** | Platform administration | Users, verifications, listings, disputes, audit log |
 
-_Insert screenshots of each screen from the running system (`http://localhost:3000`) here for the final submission._
+### Screenshots of the implemented system
+
+All screenshots were captured from the running system (`http://localhost:3000`) on 1 December 2026, using the demo accounts.
+
+**Figure 1: Login screen (desktop).** Sign in with mobile number or e-mail, language picker, light/dark toggle, links to register and reset the password.
+
+![Login screen](docs/screenshots/01-login.png)
+
+**Figure 2: Login screen (mobile PWA).** The same screen on a 412 px phone display.
+
+<img src="docs/screenshots/02-login-mobile.png" alt="Login on mobile" width="300">
+
+**Figure 3: Farmer dashboard (Overview).** Income, expenses, profit, progress in each module, a 6-month income and expense chart, and next steps.
+
+![Dashboard](docs/screenshots/03-dashboard.png)
+
+**Figure 4: Farm Market.** Search and filter produce listings by category, price, rating, date and distance; cart, own listings and orders.
+
+![Farm Market](docs/screenshots/04-farm-market.png)
+
+**Figure 5: Farm Market on a phone.**
+
+<img src="docs/screenshots/13-farm-market-mobile.png" alt="Farm Market on mobile" width="300">
+
+**Figure 6: Supplier Shop.** Input products from suppliers, with ratings and contact.
+
+![Supplier Shop](docs/screenshots/04b-supplier-shop.png)
+
+**Figure 7: Group Orders.** Farmers pool demand to unlock supplier discounts.
+
+![Group Orders](docs/screenshots/06b-group-orders.png)
+
+**Figure 8: Business Builder.** A personalised formalisation checklist (CIPC, SARS, banking, employees, permits, records, business plan) with progress, calendar, business plan and farm profile.
+
+![Business Builder](docs/screenshots/05-business-builder.png)
+
+**Figure 9: My Finances.** Income, expenses, profit, monthly chart and biggest costs; Excel export.
+
+![Finance](docs/screenshots/06-finance.png)
+
+**Figure 10: Expense Analysis (bank statements).** Upload a statement (CSV, PDF, scan or photo) with POPIA consent, then view the analysis.
+
+![Statements](docs/screenshots/07-statements.png)
+
+**Figure 11: Export Readiness.** Export plans per product and destination (e.g. Avocados → EU) with stage and readiness score.
+
+![Export Readiness](docs/screenshots/08-export-readiness.png)
+
+**Figure 12: Market Insights.** Produce market opportunities, listings and demand insights from the segmentation service.
+
+![Market Insights](docs/screenshots/09-market-insights.png)
+
+**Figure 13: AI farm assistant.** Ask questions about the farm; answers use the farm's own records and cite sources. Planting, pest, soil and VAT questions are answered word for word from verified guides, so the small local model cannot give wrong advice, and questions with no verified source get an honest "I won't guess" reply. Also shows farm comparisons.
+
+![AI assistant](docs/screenshots/10-ai-assistant.png)
+
+**Figure 14: Documents vault.** Encrypted storage for certificates, permits and contracts, with expiry reminders.
+
+![Documents](docs/screenshots/11-documents.png)
+
+**Figure 15: Notifications.** Order, deadline and verification notifications with read/unread filter.
+
+![Notifications](docs/screenshots/12-notifications.png)
+
+**Figure 16: Supplier portal (Supplier role).** Supplier profile and product management.
+
+![Supplier portal](docs/screenshots/14-supplier-portal.png)
+
+**Figure 17: Admin console (Administrator role).** Users, disputes, verification, content, listings, audit log and POPIA requests, with platform statistics.
+
+![Admin console](docs/screenshots/15-admin.png)
 
 ## 2. Demo the Prototype
 
@@ -813,7 +884,7 @@ Evaluation against **Nielsen's 10 usability heuristics**. Severity: 0 = none, 1 
 | 9 | Help users recover from errors | Clear API messages, e.g. "Password must be at least 8 characters and include a letter and a number" | Network errors on poor connections can show a generic message | 2 | Show "You're offline, we'll retry" and retry automatically |
 | 10 | Help and documentation | Platform guide, onboarding checklist, demo accounts | No in-app help centre | 2 | Add a Help page with short how-to videos/FAQs |
 
-_Confirm or update these defects during a walkthrough with 3–5 test users and record their results._
+**Method:** an expert heuristic review of the deployed system (Figures 1–17), walking through every main task for each role. **Next step:** repeat the walkthrough with 3–5 real farmers and buyers to confirm the severity ratings.
 
 ## 4. Validate Fields (Verification and Validation)
 
@@ -1199,7 +1270,7 @@ The system was run locally on 30 November 2026 with Docker Compose. All three ti
 | Data (PostgreSQL 18) | `agritech-postgres` | ✅ Up (healthy), schema validated by Flyway |
 | OCR document service | `agritech-documents` | ✅ Up (healthy) |
 | Segmentation service (+ worker) | `segmentation-service` | ✅ Up (healthy), Market Intelligence returns 200 |
-| AI assistant (LangChain + Ollama) | optional overlay | Optional, needs about 2 GB extra RAM |
+| AI assistant (LangChain + Ollama, Qwen 2.5 0.5b) | `langchain-service` + Ollama | ✅ Up (healthy), conversations answered (TC26–TC30) |
 
 ## 2. Test Plan and Test Cases
 
@@ -1221,7 +1292,7 @@ The system was run locally on 30 November 2026 with Docker Compose. All three ti
 
 ### 2.2 Test cases and results
 
-The results below were recorded from the running system on 30 November 2026.
+The results below were recorded from the running system on 30 November – 1 December 2026.
 
 | TC | Requirement | Test case | Input | Expected result | Actual result | Status |
 |---|---|---|---|---|---|---|
@@ -1247,10 +1318,18 @@ The results below were recorded from the running system on 30 November 2026.
 | TC20 | Integration | API health through Nginx proxy | `/actuator/health` | `UP` | `UP` | ✅ Pass |
 | TC21 | NFR Perf | Normal API response time | 49 GET endpoints | < 2 s | 0.0–0.8 s (cold first call 2.3 s; data export 8 s) | ✅ Pass |
 | TC22 | FR17 | Market intelligence records and options | farmer token (segmentation overlay running) | 200 | 200; 16 crops returned; records empty until real farm data is collected (without the overlay the API returns a clear 502 "unavailable" message) | ✅ Pass |
-| TC23 | FR2 | Wrong password 6 times | wrong password | 429 after 5 attempts | _to be executed_ | ☐ |
-| TC24 | FR7 | Wrong delivery code | incorrect 6-digit code | Rejected; attempts counted | _to be executed in UI_ | ☐ |
+| TC23 | NFR Auth | Brute-force protection: wrong password 6 times | contact `0799999999`, wrong password | 401 for attempts 1–5, then 429 | Attempts 1–5: 401 "Invalid contact or password"; attempt 6: 429 "Too many sign-in attempts. Please wait 14 minute(s)…" | ✅ Pass |
+| TC24 | FR7 | Wrong delivery code | `000000` on a DISPATCHED order | Rejected; attempts counted | 400 "Wrong delivery code (4 attempts left)" | ✅ Pass |
+| TC25 | FR5–FR7 | Full COD order lifecycle (end to end) | Buyer `0720000001` orders 1 × Avocados (Hass) from farmer `0710000001` | PENDING → CONFIRMED → DISPATCHED → DELIVERED → COMPLETED | 201 PENDING → 200 CONFIRMED → 200 DISPATCHED → correct code 200 DELIVERED → buyer and farmer confirm payment → 200 COMPLETED | ✅ Pass |
+| TC26 | FR17 | AI assistant conversation | "When should I plant tomatoes in Limpopo and what is my profit so far?" | Answer using the farm's records, with sources | Answered from the farm ledger (income R297 000, expenses R207 000, profit R90 000) and cited "Farm ledger and budgeting" | ✅ Pass |
+| TC27 | FR17 | AI farming question from a verified guide | "When should I plant tomatoes in Limpopo?" | Correct planting window, no guessing | Lowveld winter crop, transplant about February–April; frost areas September–January; cited "Planting calendar" (0.2 s) | ✅ Pass |
+| TC28 | FR17 | AI pest and compliance questions | "How can I control aphids on my cabbage?", "Do I need to register for VAT?" | Answer from the pest and tax guides | Scouting, natural enemies and registered remedies (Act 36 of 1947); VAT compulsory above the SARS threshold, voluntary from R50 000, check SARS (0.1 s each) | ✅ Pass |
+| TC29 | FR17 | AI greeting and help | "hello", "What can you do?" | Friendly reply listing example questions | Greeting plus the list of topics with example questions | ✅ Pass |
+| TC30 | FR17 | AI off-topic question | "Who won the football yesterday?" | Does not invent an answer | "I don't have verified information on that yet, so I won't guess", followed by the topics it can help with | ✅ Pass |
 
-**Smoke test summary (system test):** 74 endpoints called as a farmer: 49 OK (200/204); 10 × 403 on admin endpoints (correct); 7 × 404 and 6 × 400 caused by deliberately wrong IDs/missing parameters in the automated probe (all passed when re-run with valid input); 2 × 502 from optional AI/segmentation services that were not running.
+**Smoke test summary (system test):** 74 endpoints called as a farmer: 49 OK (200/204); 10 × 403 on admin endpoints (correct); 7 × 404 and 6 × 400 caused by deliberately wrong IDs/missing parameters in the automated probe (all passed when re-run with valid input); 2 × 502 from optional AI/segmentation services that were not running at the time (both returned 200 once the services were started; see TC22 and TC26).
+
+**Result: 30 of 30 test cases passed.** In addition, the LangChain service's 81 automated unit tests pass.
 
 ## 3. Reports generated by the system
 

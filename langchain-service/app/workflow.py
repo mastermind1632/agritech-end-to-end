@@ -27,9 +27,14 @@ from app.telemetry import Telemetry
 from app.conversation import catalogue_reply, followup, route_for, seed_shopping
 from app.answer_quality import clean_answer, relevant_sources
 from app.verified_advice import buying_reply, ledger_reply, produce_reply
+from app.verified_guides import guide_reply
 from app.advisory import ADVICE_SYSTEM, advisory_prompt, buying_context, checked_advice, fallback_advice, produce_context
 
 MAX_HISTORY = 12
+HELP_TEXT = ("I can help with: planting times (for example \"When should I plant tomatoes in Limpopo?\"), "
+             "pests and diseases (\"How do I control aphids on cabbage?\"), soil, watering and crop rotation, "
+             "your profit, income and expenses, VAT and business registration, seeds, fertiliser and group buying, "
+             "and buyers for your produce. What would you like to know?")
 MAX_HISTORY_CHARS = 12000
 
 
@@ -348,6 +353,8 @@ class Workflow:
         if not result.get('policyReply') and not state.get('proposal'):
             if state['route'] == 'finance':
                 verified_reply = ledger_reply(state['question'], result.get('ledger'))
+            elif state['route'] == 'farming':
+                verified_reply = guide_reply(state['question'], sources)
             elif state['route'] == 'produce':
                 market = self.backend.produce_matches(runtime.context.bearer)
                 verified_reply = produce_reply(market)
@@ -368,9 +375,19 @@ class Workflow:
             'recommendation_context': recommendation_context}
 
     def policy(self, state, runtime):
-        return {"answer": state.get("policy_reply") or "I can help with farming and AgriTech. "
-            "I could not find matching information. Please ask about crops, farm costs or group buying.",
-            "route": "policy"}
+        if state.get("policy_reply"):
+            return {"answer": state["policy_reply"], "route": "policy"}
+        text = state["question"].lower().strip(" ?!.")
+        if re.fullmatch(r"(hi|hello|hey|hallo|good (morning|afternoon|evening)|dumela|sawubona|molo|thobela|avuxeni|ndaa)"
+                        r"( there)?( agritech)?", text):
+            reply = "Hello! I'm your AgriTech farm assistant. " + HELP_TEXT
+        elif re.fullmatch(r"(thanks|thank you|thank you very much|ok thanks|great,? thanks)", text):
+            reply = "You're welcome. Ask me anything else about your farm whenever you need to."
+        elif re.search(r"\b(what can you do|help me|how do you work|who are you)\b", text) or text == "help":
+            reply = HELP_TEXT
+        else:
+            reply = ("I don't have verified information on that yet, so I won't guess. " + HELP_TEXT)
+        return {"answer": reply, "route": "policy"}
 
     def answer(self, state, runtime):
         if state.get('verified_reply'):
