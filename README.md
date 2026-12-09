@@ -4,12 +4,12 @@
 |---|---|
 | **Project name** | AgriTech Command Center: a farm business platform for South African smallholder farmers |
 | **Institution** | Tshwane University of Technology (TUT): Software Development |
-| **Module** | Industry Project (IP), 24 credits, weight 40, 6 months WIL (June – November 2026) |
-| **Student** | Kgodiso Lebese |
+| **Module** | WOC316 Industry Project (IP) |
 | **Student number** | ______________________ |
-| **Supervisor / Mentor** | ______________________ |
+| **Supervisor / Mentor** |Arehone Matodzi |
 | **Repository** | https://github.com/mastermind1632/agritech-end-to-end |
 | **Architecture** | 3-tier client–server: React PWA (presentation) → Spring Boot REST API (logic) → PostgreSQL (data) |
+| **Live app for review** | http://84.8.135.181:8080/ |
 | **Date** | 1 December 2026 |
 
 ---
