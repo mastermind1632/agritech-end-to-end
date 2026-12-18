@@ -1,0 +1,12 @@
+# Production overlay for the free disease check. It reuses the Ollama container that
+# docker-compose.ai.yml already runs. Keep the model name in sync with
+# scripts/deploy-production.sh (vision_model).
+services:
+  spring-app:
+    environment:
+      DIAGNOSIS_OLLAMA_URL: http://ollama:11434
+      DIAGNOSIS_MODEL: gemma3:4b
+
+  ollama:
+    # Stops the vision model from starving the other services on the 11 GB server.
+    mem_limit: 6g

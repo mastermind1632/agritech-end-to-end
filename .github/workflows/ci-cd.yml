@@ -364,7 +364,7 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          source: "docker-compose.prod.yml,docker-compose.ai.yml,docker-compose.segmentation.yml,docker-compose.https.yml,frontend/nginx.https.conf,scripts/deploy-production.sh,scripts/renew-certificate.sh,scripts/install-certificate-renewal.sh,scripts/certificate-renewal.cron,.env"
+          source: "docker-compose.prod.yml,docker-compose.ai.yml,docker-compose.segmentation.yml,docker-compose.https.yml,docker-compose.vision-prod.yml,frontend/nginx.https.conf,scripts/deploy-production.sh,scripts/renew-certificate.sh,scripts/install-certificate-renewal.sh,scripts/certificate-renewal.cron,.env"
           target: "~/agritech-end-to-end"
 
       - name: Deploy via SSH & Docker Compose
