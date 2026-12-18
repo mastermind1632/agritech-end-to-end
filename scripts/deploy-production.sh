@@ -9,10 +9,10 @@ chmod 600 .env
 compose() {
     if [ "${RELEASE_HTTPS:-false}" = true ]; then
         docker compose --env-file .env -f docker-compose.prod.yml -f docker-compose.ai.yml \
-            -f docker-compose.segmentation.yml -f docker-compose.https.yml "$@"
+            -f docker-compose.segmentation.yml -f docker-compose.vision-prod.yml -f docker-compose.https.yml "$@"
     else
         docker compose --env-file .env -f docker-compose.prod.yml -f docker-compose.ai.yml \
-            -f docker-compose.segmentation.yml "$@"
+            -f docker-compose.segmentation.yml -f docker-compose.vision-prod.yml "$@"
     fi
 }
 
@@ -48,6 +48,23 @@ if [ "$available" -lt 4194304 ]; then
 fi
 compose pull --quiet
 compose up -d --no-build --wait --wait-timeout 900
+
+# Free disease check: make sure the vision model is on the server. It must match
+# DIAGNOSIS_MODEL in docker-compose.vision-prod.yml. A problem here only prints a
+# warning, so it never rolls back the release.
+vision_model=gemma3:4b
+if compose exec -T ollama ollama show "$vision_model" >/dev/null 2>&1; then
+    echo "Vision model $vision_model is already on the server."
+else
+    available=$(df -Pk / | awk 'NR==2 {print $4}')
+    if [ "$available" -lt 5242880 ]; then
+        echo "Less than 5 GiB is free; skipping the $vision_model download. The disease check stays unavailable."
+    elif compose exec -T ollama ollama pull "$vision_model"; then
+        echo "Vision model $vision_model downloaded."
+    else
+        echo "WARNING: could not download $vision_model. The disease check stays unavailable."
+    fi
+fi
 
 compose exec -T segmentation-service python - <<'PY'
 import json
