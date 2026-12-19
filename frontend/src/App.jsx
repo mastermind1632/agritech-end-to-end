@@ -20,6 +20,7 @@ import Disputes from './pages/Disputes';
 import Admin from './pages/Admin';
 import Settings from './pages/Settings';
 import Diagnosis from './pages/Diagnosis';
+import Teacher from './pages/Teacher';
 import DeploymentNotice from './components/DeploymentNotice';
 import { ToastProvider, useToast } from './components/Toast';
 import useLiveEvents, { onLive } from './hooks/useLiveEvents';
@@ -30,7 +31,7 @@ const PAGES = {
   dashboard: Dashboard, finance: Finance, market: Marketplace, farmmarket: FarmMarket, groups: Groups, ai: AI,
   intelligence: Intelligence, notifications: Notifications, chat: Chat, profile: Profile, supplier: SupplierPortal,
   companion: Companion, export: ExportReadiness, statements: Statements, vault: Documents, disputes: Disputes,
-  admin: Admin, settings: Settings, diagnosis: Diagnosis
+  admin: Admin, settings: Settings, diagnosis: Diagnosis, teacher: Teacher
 };
 
 function savedFarmer() {

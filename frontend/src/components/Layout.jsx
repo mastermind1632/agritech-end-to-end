@@ -11,6 +11,7 @@ export const NAV = [
   ['FARM BUSINESS', 'farmBusiness', [
     ['dashboard', 'overview', 'grid', []],
     ['diagnosis', 'diagnosis', 'spark', ['FARMER', 'ADMIN']],
+    ['teacher', 'teacher', 'leaf', ['FARMER', 'ADMIN']],
     ['companion', 'companion', 'briefcase', ['FARMER', 'ADMIN']],
     ['statements', 'statements', 'receipt', ['FARMER', 'ADMIN']],
     ['finance', 'finance', 'wallet', ['FARMER', 'ADMIN']],

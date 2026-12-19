@@ -16,7 +16,7 @@ export const LANGUAGES = [
 
 const D = {
   en: {
-    overview: 'Overview', diagnosis: 'Disease Check', companion: 'Business Builder', statements: 'Expense Analysis', finance: 'My Finances',
+    overview: 'Overview', diagnosis: 'Disease Check', teacher: 'Farming Teacher', companion: 'Business Builder', statements: 'Expense Analysis', finance: 'My Finances',
     export: 'Export Readiness', vault: 'Documents', farmmarket: 'Farm Market', market: 'Supplier Shop',
     groups: 'Group Orders', intelligence: 'Market Insights', ai: 'Buying Tips', chat: 'Chat',
     notifications: 'Notifications', disputes: 'Disputes', settings: 'Settings & Privacy', admin: 'Admin Console',
@@ -28,7 +28,7 @@ const D = {
     forgot: 'Forgot your password?', allCaughtUp: 'You are all caught up', viewAll: 'View all', markAllRead: 'Mark all as read'
   },
   af: {
-    overview: 'Oorsig', diagnosis: 'Disease Check', companion: 'Besigheidsbouer', statements: 'Uitgawe-ontleding', finance: 'My finansies',
+    overview: 'Oorsig', diagnosis: 'Disease Check', teacher: 'Farming Teacher', companion: 'Besigheidsbouer', statements: 'Uitgawe-ontleding', finance: 'My finansies',
     export: 'Uitvoergereedheid', vault: 'Dokumente', farmmarket: 'Plaasmark', market: 'Verskafferwinkel',
     groups: 'Groepbestellings', intelligence: 'Markinsigte', ai: 'Koopwenke', chat: 'Gesels',
     notifications: 'Kennisgewings', disputes: 'Geskille', settings: 'Instellings en privaatheid', admin: 'Administrasie',
@@ -40,7 +40,7 @@ const D = {
     forgot: 'Wagwoord vergeet?', allCaughtUp: 'Alles is op datum', viewAll: 'Sien alles', markAllRead: 'Merk alles as gelees'
   },
   nso: {
-    overview: 'Kakaretšo', diagnosis: 'Disease Check', companion: 'Mohlami wa Kgwebo', statements: 'Tshekatsheko ya Ditshenyegelo', finance: 'Ditšhelete tša ka',
+    overview: 'Kakaretšo', diagnosis: 'Disease Check', teacher: 'Farming Teacher', companion: 'Mohlami wa Kgwebo', statements: 'Tshekatsheko ya Ditshenyegelo', finance: 'Ditšhelete tša ka',
     export: 'Go itokišetša go Romela Ntle', vault: 'Ditokumente', farmmarket: 'Mmaraka wa Polasa', market: 'Lebenkele la Bafepi',
     groups: 'Diodara tša Sehlopha', intelligence: 'Tsebo ya Mmaraka', ai: 'Maele a go Reka', chat: 'Poledišano',
     notifications: 'Ditsebišo', disputes: 'Dingangišano', settings: 'Dipeakanyo le Sephiri', admin: 'Taolo',
@@ -52,7 +52,7 @@ const D = {
     forgot: 'O lebetše lentšuphetišo?', allCaughtUp: 'Ga go sa na selo se seswa', viewAll: 'Bona tšohle', markAllRead: 'Swaya tšohle bjalo ka tše badilwego'
   },
   ts: {
-    overview: 'Nkatsakanyo', diagnosis: 'Disease Check', companion: 'Muakhi wa Bindzu', statements: 'Nxopaxopo wa Swihlawulo', finance: 'Timali ta mina',
+    overview: 'Nkatsakanyo', diagnosis: 'Disease Check', teacher: 'Farming Teacher', companion: 'Muakhi wa Bindzu', statements: 'Nxopaxopo wa Swihlawulo', finance: 'Timali ta mina',
     export: 'Ku Tilulamisela ku Xavisa Ehandle', vault: 'Matsalwa', farmmarket: 'Makete wa Purasi', market: 'Xitolo xa Vaphakeri',
     groups: 'Tioda ta Ntlawa', intelligence: 'Vutivi bya Makete', ai: 'Switsundzuxo swa ku Xava', chat: 'Bula',
     notifications: 'Switiviso', disputes: 'Timholovo', settings: 'Swiyimiso na Xihundla', admin: 'Vulawuri',
@@ -64,7 +64,7 @@ const D = {
     forgot: 'U rivale phasiwedi?', allCaughtUp: 'A ku na nchumu lowuntshwa', viewAll: 'Vona hinkwaswo', markAllRead: 'Funga hinkwaswo tanihi leswi hlayiweke'
   },
   zu: {
-    overview: 'Ukubuka konke', diagnosis: 'Disease Check', companion: 'Umakhi weBhizinisi', statements: 'Ukuhlaziywa Kwezindleko', finance: 'Izimali zami',
+    overview: 'Ukubuka konke', diagnosis: 'Disease Check', teacher: 'Farming Teacher', companion: 'Umakhi weBhizinisi', statements: 'Ukuhlaziywa Kwezindleko', finance: 'Izimali zami',
     export: 'Ukulungela Ukuthekelisa', vault: 'Imibhalo', farmmarket: 'Imakethe yePulazi', market: 'Isitolo Sabahlinzeki',
     groups: 'Ama-oda Eqembu', intelligence: 'Ulwazi Lwemakethe', ai: 'Amathiphu Okuthenga', chat: 'Xoxa',
     notifications: 'Izaziso', disputes: 'Izingxabano', settings: 'Izilungiselelo nobumfihlo', admin: 'Ukuphatha',
