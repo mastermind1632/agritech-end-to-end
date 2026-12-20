@@ -8,6 +8,7 @@ import Tabs from '../components/Tabs';
 import { useToast } from '../components/Toast';
 import { date, money } from '../lib/format';
 import useLang from '../hooks/useLang';
+import { productImageUrl } from '../lib/market';
 
 const inDays = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
 
@@ -103,6 +104,7 @@ export default function Groups({ farmer, initialOrderId, initialOrderQuantity, o
                     <span className="round-icon">♧</span>
                     <span className="discount">-{Number(g.discountRate)}%</span>
                   </div>
+                  {p?.imageId && <img src={productImageUrl(p.imageId)} alt={p.productName} loading="lazy" style={{ width: '100%', height: 150, objectFit: 'cover', borderRadius: 12, margin: '4px 0 12px' }} />}
                   <p className="eyebrow">{p?.supplierName || t('BULK PURCHASE')}</p>
                   <h2>{p?.productName || t('Product order')}</h2>
                   <p className="muted">

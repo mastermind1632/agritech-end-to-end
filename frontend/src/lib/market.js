@@ -4,6 +4,7 @@ import { api, TOKEN_KEY } from './api';
 const BASE = import.meta.env.VITE_API_URL || '/api';
 
 export const imageUrl = (id) => `${BASE}/market/images/${id}`;
+export const productImageUrl = (id) => `${BASE}/suppliers/product-images/${id}`;
 
 export const orderApi = {
   place: (body) => api('/market/orders', { method: 'POST', body: JSON.stringify(body) }),

@@ -3,6 +3,7 @@ import Modal from '../components/Modal';
 import useLive from '../hooks/useLive';
 import { api, marketApi } from '../lib/api';
 import useLang from '../hooks/useLang';
+import { productImageUrl, shrinkImage } from '../lib/market';
 
 const emptySupplier = { name: '', location: '', contact: '' };
 const emptyProduct = { productName: '', price: '', comparisonKey: '', packSize: '', packUnit: '' };
@@ -14,6 +15,7 @@ export default function SupplierPortal({ farmer }) {
   const [loadError, setLoadError] = useState('');
   const [supplierModal, setSupplierModal] = useState(null);
   const [productModal, setProductModal] = useState(null);
+  const [photo, setPhoto] = useState(null);
   const [sForm, setSForm] = useState(emptySupplier);
   const [pForm, setPForm] = useState(emptyProduct);
   const [error, setError] = useState('');
@@ -66,8 +68,9 @@ export default function SupplierPortal({ farmer }) {
     const body = { productName: pForm.productName, price: Number(pForm.price), comparisonKey: pForm.comparisonKey,
       packSize: pForm.packSize === '' ? null : Number(pForm.packSize), packUnit: pForm.packUnit };
     run(async () => {
-      if (productModal === 'new') { await marketApi.addProduct(selected, body); note('Product added.'); }
-      else { await marketApi.updateProduct(productModal.id, body); note('Product updated.'); }
+      const saved = productModal === 'new' ? await marketApi.addProduct(selected, body) : await marketApi.updateProduct(productModal.id, body);
+      if (photo) await marketApi.uploadProductImage(saved.id, await shrinkImage(photo));
+      note(productModal === 'new' ? 'Product added.' : 'Product updated.');
       await refresh();
     }, () => setProductModal(null));
   };
@@ -106,7 +109,9 @@ export default function SupplierPortal({ farmer }) {
             <section className="panel">
               <div className="panel-head"><div><p className="eyebrow">{t('CATALOGUE')}</p><h2>{t('Products')}</h2></div><button className="primary" onClick={openNewProduct}>{t('+ Add product')}</button></div>
               {products.map((p) => (
-                <div className="list-row" key={p.id}><span className="round-icon">❧</span>
+                <div className="list-row" key={p.id}>{p.imageId
+                    ? <img src={productImageUrl(p.imageId)} alt="" loading="lazy" style={{ width: 44, height: 44, objectFit: 'cover', borderRadius: 10 }} />
+                    : <span className="round-icon">❧</span>}
                   <div style={{ flex: 1 }}><b>{p.productName}</b><p>{t('Listed at R {price}', { price: Number(p.price).toFixed(2) })}</p></div>
                   <button className="text-button" onClick={() => openEditProduct(p)}>{t('Edit')}</button>
                   <button className="text-button" onClick={() => removeProduct(p)}>{t('Delete')}</button>
@@ -135,7 +140,7 @@ export default function SupplierPortal({ farmer }) {
           <button className="primary full" disabled={busy}>{busy ? t('Saving…') : t('Save supplier →')}</button>
         </form>
       </Modal>
-      <Modal open={!!productModal} title={productModal === 'new' ? 'Add product' : 'Edit product'} onClose={() => setProductModal(null)}>
+      <Modal open={!!productModal} title={productModal === 'new' ? 'Add product' : 'Edit product'} onClose={() => { setPhoto(null); setProductModal(null); }}>
         <form onSubmit={saveProduct} className="modal-form">
           <label>{t('Product name')}<input value={pForm.productName} onChange={(e) => setPForm({ ...pForm, productName: e.target.value })} placeholder="50kg NPK fertilizer" required /></label>
           <label>{t('Price (ZAR)')}<input type="number" min="0" step="0.01" inputMode="decimal" value={pForm.price} onChange={(e) => setPForm({ ...pForm, price: e.target.value })} required /></label>
@@ -146,6 +151,10 @@ export default function SupplierPortal({ farmer }) {
           <label>{t('Pack unit')}<select value={pForm.packUnit} onChange={e => setPForm({ ...pForm, packUnit: e.target.value })}
             required={!!pForm.comparisonKey}><option value="">{t('Not recorded')}</option><option value="kg">kg</option>
             <option value="l">{t('litres')}</option><option value="unit">{t('units')}</option></select></label>
+          <label>{t('Product photo (optional)')}<input type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files[0] || null)} /></label>
+          {productModal && productModal !== 'new' && productModal.imageId && !photo && (
+            <div><img src={productImageUrl(productModal.imageId)} alt="" style={{ maxWidth: 120, borderRadius: 8, display: 'block', marginBottom: 6 }} />
+              <button type="button" className="text-button" onClick={() => run(async () => { await marketApi.removeProductImage(productModal.id); await refresh(); }, () => setProductModal(null))}>{t('Remove photo')}</button></div>)}
           {error && <div className="error" style={{ margin: 0 }}>{error}</div>}
           <button className="primary full" disabled={busy}>{busy ? t('Saving…') : t('Save product →')}</button>
         </form>
