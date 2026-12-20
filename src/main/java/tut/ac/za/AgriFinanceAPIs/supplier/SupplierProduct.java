@@ -15,6 +15,8 @@ public class SupplierProduct {
     @Column(name="comparison_key",length=150) private String comparisonKey;
     @Column(name="pack_size",precision=12,scale=3) private BigDecimal packSize;
     @Column(name="pack_unit",length=10) private String packUnit;
+    @Column(name="image_id") private Long imageId;
+    public Long getImageId(){return imageId;} public void setImageId(Long v){imageId=v;}
     public String getComparisonKey(){return comparisonKey;} public void setComparisonKey(String v){comparisonKey=v;}
     public BigDecimal getPackSize(){return packSize;} public void setPackSize(BigDecimal v){packSize=v;}
     public String getPackUnit(){return packUnit;} public void setPackUnit(String v){packUnit=v;}

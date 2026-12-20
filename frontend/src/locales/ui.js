@@ -894,6 +894,7 @@ export default {
   "Product": ["Produk", "Setšweletšwa", "Xibuweriwa", "Umkhiqizo"],
   "Product added.": ["Produk bygevoeg.", "Setšweletšwa se okeditšwe.", "Xibuweriwa xi engeteriwile.", "Umkhiqizo wengeziwe."],
   "Product deleted.": ["Produk geskrap.", "Setšweletšwa se phumotšwe.", "Xibuweriwa xi suriwile.", "Umkhiqizo ususiwe."],
+  "Product photo (optional)": ["Produkfoto (opsioneel)", "Seswantšho sa setšweletšwa (ka boikgethelo)", "Xifaniso xa xibuweriwa (xa ku hlawula)", "Isithombe somkhiqizo (okuzikhethelayo)"],
   "Product name": ["Produknaam", "Leina la setšweletšwa", "Vito ra xibuweriwa", "Igama lomkhiqizo"],
   "Product order": ["Produkbestelling", "Oda ya setšweletšwa", "Oda ya xibuweriwa", "I-oda lomkhiqizo"],
   "Product rating": ["Produkgradering", "Tekanyetšo ya setšweletšwa", "Mpimo wa xibuweriwa", "Isilinganiso somkhiqizo"],

@@ -211,7 +211,9 @@ export const marketApi = {
   deleteSupplier: (id) => del(`/suppliers/${id}`),
   addProduct: (supplierId, body) => post(`/suppliers/${supplierId}/products`, body),
   updateProduct: (id, body) => put(`/suppliers/products/${id}`, body),
-  deleteProduct: (id) => del(`/suppliers/products/${id}`)
+  deleteProduct: (id) => del(`/suppliers/products/${id}`),
+  uploadProductImage: (id, blob) => { const fd = new FormData(); fd.append('file', blob, 'photo.jpg'); return api(`/suppliers/products/${id}/image`, { method: 'POST', body: fd }); },
+  removeProductImage: (id) => del(`/suppliers/products/${id}/image`)
 };
 
 export const groupApi = {

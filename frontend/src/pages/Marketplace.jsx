@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { marketApi } from '../lib/api';
-import { reviewApi } from '../lib/market';
+import { reviewApi, productImageUrl } from '../lib/market';
 import { Stars, StarInput } from '../components/Stars';
 import ReviewsPanel from '../components/Reviews';
 import useLang from '../hooks/useLang';
@@ -90,7 +90,7 @@ export default function Marketplace() {
             const r = s ? ratings[s.id] : null;
             return (
               <article className="product-card" key={p.id}>
-                <div className="product-art">▧</div>
+                <div className="product-art" style={p.imageId ? { padding: 0, overflow: 'hidden' } : undefined}>{p.imageId ? <img src={productImageUrl(p.imageId)} alt={p.productName} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : '▧'}</div>
                 <div className="product-body">
                   <span className="tag">{t('INPUT')}</span>
                   <h3>{p.productName}</h3>
