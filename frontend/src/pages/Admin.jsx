@@ -10,7 +10,7 @@ import { DisputeDetail } from './Disputes';
 import { date, dateTime, money, timeAgo, titleCase } from '../lib/format';
 import useLang from '../hooks/useLang';
 
-const ROLES = ['FARMER', 'BUYER', 'SUPPLIER', 'ADMIN'];
+const ROLES = ['FARMER', 'BUYER', 'SUPPLIER', 'CHARITY', 'ADMIN'];
 
 /* ---------------------------------------------------------------- overview */
 

@@ -63,7 +63,7 @@ public class FarmerService {
         String email = normaliseEmail(r.getEmail());
         if (email != null && farmerRepository.findByEmailIgnoreCase(email).isPresent()) throw bad("Email already registered");
         String role = r.getRole() == null || r.getRole().isBlank() ? Roles.FARMER : r.getRole().trim().toUpperCase();
-        if (!Roles.SELF_SERVICE.contains(role)) throw bad("Choose a farmer, buyer or supplier account");
+        if (!Roles.SELF_SERVICE.contains(role)) throw bad("Choose a farmer, buyer, supplier or community organisation account");
 
         Farmer farmer = new Farmer();
         farmer.setName(r.getName().trim());

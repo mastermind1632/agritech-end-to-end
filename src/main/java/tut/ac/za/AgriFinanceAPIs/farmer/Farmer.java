@@ -29,7 +29,7 @@ public class Farmer {
     @Column(name = "password_hash", length = 255)
     private String passwordHash;
 
-    /** FARMER (default), BUYER, SUPPLIER or ADMIN. Null (very old rows) is treated as FARMER. */
+    /** FARMER (default), BUYER, SUPPLIER, CHARITY or ADMIN. Null (very old rows) is treated as FARMER. */
     @Column(length = 20)
     private String role;
 

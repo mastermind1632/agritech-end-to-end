@@ -128,9 +128,10 @@ Full, live documentation is at `/swagger-ui.html` (disable in production with `S
 | Notifications | `/api/me/notifications`, `/unread-count`, `/read-all`, `/api/me/notification-preferences`, `POST /api/live/ticket`, `GET /api/live/stream` |
 | Privacy | `/api/privacy/consents`, `/export`, `/deletion-request`, `/requests` |
 | Insights | `GET /api/insights/overview` |
-| Admin (ADMIN role) | `/api/admin/stats`, `/users`, `/listings`, `/disputes`, `/verifications`, `/companion/steps`, `/export/requirements`, `/export/changes`, `/export/monitor/run`, `/audit`, `/data-requests` |
+| Community giving | `/api/donations/**`: `POST /offers/preview` (compare options), `POST /offers`, `GET /offers/mine`, `GET /offers/nearby`, `POST /offers/{id}/claim`, `/release`, `/received`, `/cancel`, `/sell-at-discount`; drives: `/pools`, `/pools/{id}/pledge`, `/pledges/{id}/received`; `GET /records` (receipts); `GET /api/donations/organisation/me` |
+| Admin (ADMIN role) | `/api/admin/donations/organisations` (approve community organisations), `/api/admin/stats`, `/users`, `/listings`, `/disputes`, `/verifications`, `/companion/steps`, `/export/requirements`, `/export/changes`, `/export/monitor/run`, `/audit`, `/data-requests` |
 
-Background jobs: reminders (06:00), dispute escalation (08:00), group-order expiry (every 10 min),
+Background jobs: reminders (06:00), dispute escalation (08:00), donation offers and drives expiry (00:15), group-order expiry (every 10 min),
 expired-token clean-up, optional source monitor.
 
 ---
@@ -176,3 +177,24 @@ If anything fails, it is most likely one of the risks below.
    (`docker-compose.https.yml`).
 7. **Legal.** Have the terms of use and privacy notice drafted by a lawyer; register an Information Officer with
    the Information Regulator (POPIA).
+
+---
+
+## Community giving (donations)
+
+Farmers offer produce that will not keep; approved community organisations (role `CHARITY`) near them are told and one
+collects it. Organisations also post drives that several farmers pledge towards. Every completed gift is a
+`donation_records` row that receipts are printed from. Tables are in `V9__community_donations.sql`, rules without a
+database are in `donation/DonationRules.java` (unit tested), everything else is in the `donation` package.
+
+- **Approval.** A new organisation cannot receive anything until an administrator approves it (Community Giving, tab
+  *Approve organisations*). Changing its registration or PBO number sends it back for approval.
+- **Nearby** means inside the organisation's service radius when both sides have coordinates, otherwise the same town.
+- **Privacy.** Before an organisation claims an offer it sees the produce and the town, not the farm name, phone number
+  or address. Those are shown to the organisation that claimed it.
+- **Who confirms.** The organisation confirms what it received, because the receipt is about what actually arrived.
+- **Tax.** The platform only records the gift. A Section 18A deduction needs a receipt from an approved PBO, so the
+  printed receipt shows the PBO number when there is one and says so. Values are the farmer's own estimate. Have a tax
+  practitioner confirm the wording before promising tax benefits.
+- **Demo data.** With `APP_DEMO_SEED=true`, `DonationDemoSeeder` adds an approved children's home (`0740000001`) and an
+  organisation waiting for approval (`0740000002`), password `Demo@2026`.

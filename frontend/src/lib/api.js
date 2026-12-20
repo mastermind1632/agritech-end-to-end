@@ -412,3 +412,32 @@ export const adminApi = {
   dataRequests: (openOnly = true) => api(`/admin/data-requests?openOnly=${openOnly}`),
   completeDeletion: (id) => post(`/admin/data-requests/${id}/complete`)
 };
+
+export const donationApi = {
+  summary: () => api('/donations/summary'),
+  organisation: () => api('/donations/organisation/me'),
+  saveOrganisation: (body) => put('/donations/organisation/me', body),
+  preview: (body) => post('/donations/offers/preview', body),
+  createOffer: (body) => post('/donations/offers', body),
+  myOffers: () => api('/donations/offers/mine'),
+  cancelOffer: (id) => post(`/donations/offers/${id}/cancel`),
+  offerToSale: (id, pricePerUnit) => post(`/donations/offers/${id}/sell-at-discount`, pricePerUnit ? { pricePerUnit } : {}),
+  sellNow: (body, price) => post(`/donations/sell-at-discount${qs({ price })}`, body),
+  nearby: (all = false) => api(`/donations/offers/nearby${qs({ all })}`),
+  claimed: () => api('/donations/offers/claimed'),
+  claim: (id) => post(`/donations/offers/${id}/claim`),
+  release: (id) => post(`/donations/offers/${id}/release`),
+  received: (id, quantity) => post(`/donations/offers/${id}/received`, quantity ? { quantity } : {}),
+  pools: (status = 'open') => api(`/donations/pools${qs({ status })}`),
+  myPools: () => api('/donations/pools/mine'),
+  createPool: (body) => post('/donations/pools', body),
+  closePool: (id) => post(`/donations/pools/${id}/close`),
+  poolPledges: (id) => api(`/donations/pools/${id}/pledges`),
+  pledge: (id, body) => post(`/donations/pools/${id}/pledge`, body),
+  myPledges: () => api('/donations/pledges/mine'),
+  cancelPledge: (id) => post(`/donations/pledges/${id}/cancel`),
+  pledgeReceived: (id) => post(`/donations/pledges/${id}/received`),
+  records: () => api('/donations/records'),
+  adminOrganisations: () => api('/admin/donations/organisations'),
+  decide: (id, body) => post(`/admin/donations/organisations/${id}/decision`, body)
+};
