@@ -21,6 +21,7 @@ import Admin from './pages/Admin';
 import Settings from './pages/Settings';
 import Diagnosis from './pages/Diagnosis';
 import Teacher from './pages/Teacher';
+import Donations from './pages/Donations';
 import DeploymentNotice from './components/DeploymentNotice';
 import { ToastProvider, useToast } from './components/Toast';
 import useLiveEvents, { onLive } from './hooks/useLiveEvents';
@@ -31,7 +32,7 @@ const PAGES = {
   dashboard: Dashboard, finance: Finance, market: Marketplace, farmmarket: FarmMarket, groups: Groups, ai: AI,
   intelligence: Intelligence, notifications: Notifications, chat: Chat, profile: Profile, supplier: SupplierPortal,
   companion: Companion, export: ExportReadiness, statements: Statements, vault: Documents, disputes: Disputes,
-  admin: Admin, settings: Settings, diagnosis: Diagnosis, teacher: Teacher
+  admin: Admin, settings: Settings, diagnosis: Diagnosis, teacher: Teacher, donations: Donations
 };
 
 function savedFarmer() {
@@ -41,13 +42,15 @@ function savedFarmer() {
   } catch { return null; }
 }
 
-function startPage() {
+function startPage(role) {
   const hash = window.location.hash.replace('#', '');
-  return PAGES[hash] ? hash : 'dashboard';
+  if (PAGES[hash]) return hash;
+  // A community organisation has nothing to do on the farm dashboard: open its own page first.
+  return role === 'CHARITY' ? 'donations' : 'dashboard';
 }
 
 function Shell({ farmer, onLogout, onProductionSaved, onFarmerChange }) {
-  const [page, setPageRaw] = useState(startPage);
+  const [page, setPageRaw] = useState(() => startPage(farmer.role));
   const [initialOrder, setInitialOrder] = useState(null);
   const [disputeCount, setDisputeCount] = useState(0);
   const toast = useToast();

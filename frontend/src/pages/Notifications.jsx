@@ -8,7 +8,7 @@ import { useToast } from '../components/Toast';
 import { dateTime, timeAgo } from '../lib/format';
 import useLang from '../hooks/useLang';
 
-const ICON = { ORDER: '⇄', DISPUTE: '⚖', GROUP: '♧', COMPLIANCE: '⏰', EXPORT: '✈', STATEMENT: '≣', SECURITY: '⚿', ACCOUNT: '⚿', VERIFICATION: '✓', LISTING: '▤', SYSTEM: 'i' };
+const ICON = { ORDER: '⇄', DISPUTE: '⚖', GROUP: '♧', COMPLIANCE: '⏰', EXPORT: '✈', STATEMENT: '≣', SECURITY: '⚿', ACCOUNT: '⚿', VERIFICATION: '✓', LISTING: '▤', DONATION: '♡', SYSTEM: 'i' };
 
 export default function Notifications({ setPage }) {
   const toast = useToast();

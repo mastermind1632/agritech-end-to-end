@@ -28,6 +28,7 @@ export const NAV = [
   ]],
   ['COMMUNITY', 'community', [
     ['chat', 'chat', 'chat', []],
+    ['donations', 'donations', 'heart', ['FARMER', 'CHARITY', 'ADMIN']],
     ['notifications', 'notifications', 'bell', []],
     ['disputes', 'disputes', 'scale', []]
   ]],
@@ -46,7 +47,7 @@ export function allowed(page, role) {
   return false;
 }
 
-export const ROLE_LABEL = { FARMER: 'Farmer', BUYER: 'Buyer', SUPPLIER: 'Supplier', ADMIN: 'Administrator' };
+export const ROLE_LABEL = { FARMER: 'Farmer', BUYER: 'Buyer', SUPPLIER: 'Supplier', CHARITY: 'Community organisation', ADMIN: 'Administrator' };
 
 export default function Layout({ page, setPage, farmer, onLogout, children, noticeCount = 0, disputeCount = 0 }) {
   const [open, setOpen] = useState(false);

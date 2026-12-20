@@ -8,7 +8,8 @@ import ThemeToggle from '../components/ThemeToggle';
 const ROLES = [
   ['FARMER', 'Farmer', 'Sell produce, run your farm business, export'],
   ['BUYER', 'Buyer', 'Buy fresh produce directly from farmers'],
-  ['SUPPLIER', 'Supplier', 'Sell inputs to farmer groups']
+  ['SUPPLIER', 'Supplier', 'Sell inputs to farmer groups'],
+  ['CHARITY', 'Community organisation', 'Children\'s home, school, shelter or food bank: receive fresh produce from farmers']
 ];
 
 const SERVICES = ['Farm Market', 'Business Builder', 'Expense Analysis', 'Export Readiness', 'Market Insights'];

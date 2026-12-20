@@ -8,19 +8,21 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * The four roles from the design guide. Permissions are always enforced on the server; the frontend only hides
- * buttons. FARMER sells and buys, BUYER only buys, SUPPLIER runs a supplier catalogue, ADMIN moderates.
+ * The roles from the design guide. Permissions are always enforced on the server; the frontend only hides
+ * buttons. FARMER sells and buys, BUYER only buys, SUPPLIER runs a supplier catalogue, CHARITY is a community
+ * organisation that receives donated produce (it must be approved by an admin first), ADMIN moderates.
  */
 public final class Roles {
 
     public static final String FARMER = "FARMER";
     public static final String BUYER = "BUYER";
     public static final String SUPPLIER = "SUPPLIER";
+    public static final String CHARITY = "CHARITY";
     public static final String ADMIN = "ADMIN";
 
-    public static final List<String> ALL = List.of(FARMER, BUYER, SUPPLIER, ADMIN);
+    public static final List<String> ALL = List.of(FARMER, BUYER, SUPPLIER, CHARITY, ADMIN);
     /** Roles a person may choose when they sign up. ADMIN is only granted by another admin or the bootstrap. */
-    public static final List<String> SELF_SERVICE = List.of(FARMER, BUYER, SUPPLIER);
+    public static final List<String> SELF_SERVICE = List.of(FARMER, BUYER, SUPPLIER, CHARITY);
 
     private Roles() { }
 
